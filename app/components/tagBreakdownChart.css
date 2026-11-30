@@ -19,7 +19,3 @@
     color: var(--utk-gray-400);
     text-align: center;
 }
-
-.tag-chart svg  path {
-    fill: var(--utk-orange);
-}

@@ -19,7 +19,6 @@ type Props = {
 };
 
 export function TagBreakdownChart({ title, data, onBarClick }: Props) {
-  // Height scales with number of bars so labels don't overlap.
   const height = Math.max(200, data.length * 36);
 
   return (
@@ -34,11 +33,11 @@ export function TagBreakdownChart({ title, data, onBarClick }: Props) {
                 <CartesianGrid strokeDasharray="3 3" horizontal={false} />
                 <XAxis type="number" allowDecimals={false} />
                 <YAxis type="category" dataKey="name" width={140} tick={{ fontSize: 12 }} />
-                <Tooltip />
+                <Tooltip cursor={{ fill: 'rgba(0, 0, 0, 0.2)' }} />
                 <Bar
                   dataKey="count"
                   fill="var(--utk-orange)"
-                  activeBar={{ fill: 'var(--utk-gray-200)' }}
+                  activeBar={{ fill: 'var(--utk-orange)' }}
                   cursor={onBarClick ? 'pointer' : 'default'}
                   radius={[0, 4, 4, 0]}
                   onClick={(entry) => {
