@@ -47,7 +47,6 @@ export function StoryTypeMix({ data, onSliceClick }: Props) {
                 ))}
               </Pie>
               <Tooltip />
-              <Legend />
             </PieChart>
           </ResponsiveContainer>
         )}
