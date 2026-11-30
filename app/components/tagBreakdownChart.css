@@ -1,0 +1,25 @@
+.tag-chart {
+    padding: var(--spacing--20);
+    border: 2px solid var(--utk-gray-300);
+    border-radius: var(--border-radius--normal);
+    box-shadow: var(--shadow--natural);
+    background-color: var(--utk-white);
+}
+
+.tag-chart__heading {
+    font-size: var(--font-size--normal);
+    font-weight: var(--font-weight--medium);
+    margin-bottom: var(--spacing--20);
+    text-align: center;
+    color: var(--utk-smoky);
+}
+
+.tag-chart__no-data {
+    font-size: var(--font-size--normal);
+    color: var(--utk-gray-400);
+    text-align: center;
+}
+
+.tag-chart svg  path {
+    fill: var(--utk-orange);
+}

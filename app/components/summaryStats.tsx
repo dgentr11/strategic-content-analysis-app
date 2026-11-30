@@ -2,25 +2,37 @@
 
 import { type WpPost } from '@/app/actions';
 import { summaryStats } from '@/app/lib/aggregations';
+import './summaryStats.css';
 
-export function SummaryStats({ posts }: { posts: WpPost[] }) {
+type Props = {
+  posts: WpPost[];
+  showBreakdownCards?: boolean; // set false to hide Units/Departments cards (e.g. on detail pages)
+};
+
+export function SummaryStats({ posts, showBreakdownCards = true }: Props) {
   const { totalPosts, avgWordCount, uniqueUnits, uniqueDepartments } = summaryStats(posts);
 
   const cards = [
     { label: 'Total Posts', value: totalPosts },
     { label: 'Avg Word Count', value: avgWordCount },
-    { label: 'Units Represented', value: uniqueUnits },
-    { label: 'Departments Represented', value: uniqueDepartments },
+    ...(showBreakdownCards
+      ? [
+          { label: 'Units Represented', value: uniqueUnits },
+          { label: 'Departments Represented', value: uniqueDepartments },
+        ]
+      : []),
   ];
 
   return (
-    <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-      {cards.map((c) => (
-        <div key={c.label} className="rounded-lg border p-4">
-          <p className="text-xs text-gray-500">{c.label}</p>
-          <p className="text-2xl font-semibold">{c.value}</p>
-        </div>
-      ))}
+    <div className="summary-stats"> 
+      <div className="summary-stats__inner flex flex-wrap">
+        {cards.map((c) => (
+          <div key={c.label} className="summary-stats__item flex__item flex__item--4">
+            <p className="text-xs text-gray-500">{c.label}</p>
+            <p className="text-2xl font-semibold">{c.value}</p>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

@@ -1,0 +1,269 @@
+:root {
+    /* UTK brand */
+    --utk-white: #ffffff;
+    --utk-smoky: #4B4B4B;
+    --utk-orange: #ff8200;
+    --utk-river: #1a73c5;
+    --utk-river-hover: #0d47a1;
+
+    /* Gray scale — light to dark */
+    --utk-gray-50:  #f9fafb;
+    --utk-gray-100: #f3f4f6;
+    --utk-gray-200: #e5e7eb;
+    --utk-gray-300: #d1d5db;
+    --utk-gray-400: #9ca3af;
+    --utk-gray-500: #6b7280;
+    --utk-gray-600: #4b5563;
+    --utk-gray-700: #374151;
+    --utk-gray-800: #1f2937;
+    --utk-gray-900: #111827;
+
+    /*font sizes*/
+    --font-size--small: clamp(1rem, 1rem + ((1vw - 0.2rem) * 0.169), 1.125rem);
+    --font-size--medium: clamp(1.25rem, 1.25rem + ((1vw - 0.2rem) * 0.169), 1.375rem);
+    --font-size--large: clamp(1.375rem, 1.375rem + ((1vw - 0.2rem) * 0.339), 1.625rem);
+    --font-size--x-large: clamp(1.5rem, 1.5rem + ((1vw - 0.2rem) * 1.017), 2.25rem);
+    --font-size--x-small: clamp(0.875rem, 0.875rem + ((1vw - 0.2rem) * 0.169), 1rem);
+    --font-size--normal: clamp(1.125rem, 1.125rem + ((1vw - 0.2rem) * 0.169), 1.25rem);
+    --font-size--xx-large: clamp(1.875rem, 1.875rem + ((1vw - 0.2rem) * 2.034), 3.375rem);
+
+    /*font families*/
+    --font-family--primary: 'Montserrat', 'Helvetica Neue', Helvetica, Arial, system-ui, -apple-system, sans-serif;
+    --font-family--condensed: 'Sofia Sans Extra Condensed', 'DIN Alternate', 'Franklin Gothic Medium', 'Nimbus Sans Narrow', sans-serif-condensed, sans-serif;
+    --font-family--monospace: monospace;
+
+    /*spacing*/
+    --spacing--20: 20px;
+    --spacing--30: 30px;
+    --spacing--40: 40px;
+    --spacing--50: 50px;
+    --spacing--60: 60px;
+    --spacing--70: 70px;
+    --spacing--80: 80px;
+    --spacing--90: 90px;
+    --spacing--100: 100px;
+    --spacing--xx-small: 10px;
+    --spacing--x-small: clamp(10px, 0.625rem + ((1vw - 3.2px) * 0.847), 20px);
+    --spacing--small: clamp(20px, 1.25rem + ((1vw - 3.2px) * 1.695), 40px);
+    --spacing--medium: clamp(30px, 1.875rem + ((1vw - 3.2px) * 2.542), 60px);
+    --spacing--large: clamp(40px, 2.5rem + ((1vw - 3.2px) * 3.39), 80px);
+    --spacing--x-large: clamp(50px, 3.125rem + ((1vw - 3.2px) * 4.237), 100px);
+
+
+    /*content widths*/
+    --width--content: 1200px;
+    --width--dashboard: 1920px;
+
+    /*shadows*/
+    --shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);
+    --shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);
+    --shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);
+    --shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);
+    --shadow--crisp: 6px 6px 0px rgb(0, 0, 0);
+
+
+    /*border radius*/
+    --border-radius--normal: 8px;
+    --border-radius--large: 16px;
+    --border-radius--pill: 9999px;
+    --border-radius--circle: 50%;
+    --border-radius--none: 0px;
+
+    /*font weights*/
+    --font-weight--light: 300;
+    --font-weight--regular: 400;
+    --font-weight--medium: 700;
+    --font-weight--bold: 800;
+    --font-weight--black: 900;
+
+
+    /*Line heights*/
+    --line-height--body: 1.5;
+    --line-height--heading: 1.1;
+    --line-height--medium: 1.5;
+    --line-height--large: 1.9;
+    --line-height--one: 1;
+}
+
+
+/*Reset*/
+/* ---------------------------------
+   Modern CSS Reset
+   --------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: inherit;
+  font-size: inherit;
+  overflow-wrap: break-word;
+}
+
+p,
+li {
+  overflow-wrap: break-word;
+}
+
+/* Respect user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+#root,
+#__next {
+  isolation: isolate;
+}
+
+/*Grid*/
+
+.flex {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing--20);
+}
+
+/* Column widths: flex-basis + max-width keeps items from stretching unevenly */
+.flex__item--1  { flex: 0 0 calc((100% / 1)); max-width: calc(100% / 1); }
+.flex__item--2  { flex: 0 0 calc((100% - var(--spacing--20)) / 2); max-width: calc(100% / 2); }
+.flex__item--3  { flex: 0 0 calc((100% - var(--spacing--40)) / 3); max-width: calc(100% / 3); }
+.flex__item--4  { flex: 0 0 calc((100% - var(--spacing--60)) / 4); max-width: calc(100% / 4); }
+.flex__item--5  { flex: 0 0 calc((100% - var(--spacing--80)) / 5); max-width: calc(100% / 5); }
+.flex__item--6  { flex: 0 0 calc((100% - var(--spacing--100)) / 6); max-width: calc(100% / 6); }
+
+/* Alignment / behavior modifiers */
+.flex--no-wrap   { flex-wrap: nowrap; }
+.flex--center    { justify-content: center; }
+.flex--between   { justify-content: space-between; }
+.flex--align-center { align-items: center; }
+.flex-wrap--reverse { flex-wrap: wrap-reverse; }
+.flex-wrap { flex-wrap: wrap; }
+
+/* Responsive: stack to fewer columns on smaller screens.
+   Classes like `.flex__item--2@md` let you override per-breakpoint. */
+@media (max-width: 1024px) {
+  .flex__item--4,
+  .flex__item--5,
+  .flex__item--6 {
+    flex: 0 0 calc((100% - var(--spacing--40)) / 3);
+    max-width: calc((100% - var(--spacing--40)) / 3);
+  }
+}
+
+@media (max-width: 768px) {
+  .flex__item--3,
+  .flex__item--4,
+  .flex__item--5,
+  .flex__item--6 {
+    flex: 0 0 calc((100% - var(--spacing--20)) / 2);
+    max-width: calc((100% - var(--spacing--20)) / 2);
+  }
+}
+
+@media (max-width: 480px) {
+  .flex__item--2,
+  .flex__item--3,
+  .flex__item--4,
+  .flex__item--5,
+  .flex__item--6 {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+}
+
+html,
+body {
+  font-family: var(--font-family--primary);
+  font-size: var(--font-size--normal);
+  line-height: var(--line-height--body);
+  color: var(--utk-smoky);
+  background-color: var(--utk-gray-300);
+}
+
+.dashboard {
+  padding-top: var(--spacing--50);
+  padding-bottom: var(--spacing--50); 
+}
+
+.dashboard__inner {
+    max-width: var(--width--dashboard);
+    margin: 0 auto;
+    padding: var(--spacing--30);
+}
+
+
+.recharts-pie-label-text,
+.recharts-tooltip-item-list,
+.recharts-legend-item-text {
+    font-size: 16px;
+    font-weight: 600;
+}
+

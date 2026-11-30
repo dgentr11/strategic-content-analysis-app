@@ -1,0 +1,11 @@
+.sync-form {
+    margin-bottom: var(--spacing--30);
+    border: 2px solid var(--utk-gray-300);
+    border-radius: var(--border-radius--normal);
+    background-color: var(--utk-white);
+    padding: var(--spacing--20);
+    box-shadow: var(--shadow--natural);
+    position: sticky;
+    top: 0;
+    z-index: 99;
+}

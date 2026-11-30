@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { fetchPosts, type WpPost } from '@/app/actions';
+import './syncForm.css';
 
 type Props = {
   onResult: (posts: WpPost[]) => void;
@@ -30,47 +31,49 @@ export function SyncForm({ onResult }: Props) {
   }
 
   return (
-    <div className="flex flex-wrap items-end gap-4 rounded-lg border p-4">
-      <label className="flex items-center gap-2 text-sm font-medium">
-        <input
-          type="checkbox"
-          checked={allTime}
-          onChange={(e) => setAllTime(e.target.checked)}
-        />
-        All time
-      </label>
+    <div className="sync-form">
+      <div className="sync-form__inner flex flex-wrap">
+        <label className="sync-form__item sync-form__checkbox flex-item">
+          <input
+            type="checkbox"
+            checked={allTime}
+            onChange={(e) => setAllTime(e.target.checked)}
+          />
+          All time
+        </label>
 
-      <div className="flex flex-col gap-1">
-        <label className="text-xs text-gray-500">From</label>
-        <input
-          type="date"
-          value={after}
-          disabled={allTime}
-          onChange={(e) => setAfter(e.target.value)}
-          className="rounded border px-2 py-1 text-sm disabled:bg-gray-100"
-        />
+        <div className="sync-form__item sync-form__input flex-item">
+          <label className="text-xs text-gray-500">From</label>
+          <input
+            type="date"
+            value={after}
+            disabled={allTime}
+            onChange={(e) => setAfter(e.target.value)}
+            className="rounded border px-2 py-1 text-sm disabled:bg-gray-100"
+          />
+        </div>
+
+        <div className="sync-form__item sync-form__input flex-item">
+          <label className="text-xs text-gray-500">To</label>
+          <input
+            type="date"
+            value={before}
+            disabled={allTime}
+            onChange={(e) => setBefore(e.target.value)}
+            className="rounded border px-2 py-1 text-sm disabled:bg-gray-100"
+          />
+        </div>
+
+        <button
+          onClick={handleSync}
+          disabled={loading || (!allTime && !after && !before)}
+          className="sync-form__button button button--primary"
+        >
+          {loading ? 'Syncing...' : 'Sync Now'}
+        </button>
+
+        {error && <p className="text-sm text-red-600">{error}</p>}
       </div>
-
-      <div className="flex flex-col gap-1">
-        <label className="text-xs text-gray-500">To</label>
-        <input
-          type="date"
-          value={before}
-          disabled={allTime}
-          onChange={(e) => setBefore(e.target.value)}
-          className="rounded border px-2 py-1 text-sm disabled:bg-gray-100"
-        />
-      </div>
-
-      <button
-        onClick={handleSync}
-        disabled={loading || (!allTime && !after && !before)}
-        className="rounded bg-blue-600 px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
-      >
-        {loading ? 'Syncing...' : 'Sync Now'}
-      </button>
-
-      {error && <p className="text-sm text-red-600">{error}</p>}
     </div>
   );
 }

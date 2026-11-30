@@ -1,0 +1,15 @@
+.story-types {
+    padding: var(--spacing--20);
+    border: 2px solid var(--utk-gray-300);
+    border-radius: var(--border-radius--normal);
+    box-shadow: var(--shadow--natural);
+    background-color: var(--utk-white);
+}
+
+.story-types__heading {
+    font-size: var(--font-size--normal);
+    font-weight: var(--font-weight--medium);
+    margin-bottom: var(--spacing--20);
+    text-align: center;
+    color: var(--utk-smoky);
+}

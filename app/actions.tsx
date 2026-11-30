@@ -4,16 +4,19 @@ export type WpPost = {
   id: number;
   title: string;
   link: string;
+  excerpt?: string;
   publishedAt: string;
   wordCount: number;
+  meta_title?: string;
+  meta_description?: string;
   units: string[];
   departments: string[];
   storyTypes: string[];
 };
 
 export async function fetchPosts(params: {
-  after?: string; // ISO date string, e.g. "2026-01-01"
-  before?: string; // ISO date string, e.g. "2026-12-31"
+  after?: string;
+  before?: string;
 }): Promise<WpPost[]> {
   const query = new URLSearchParams({
     _embed: 'true',
@@ -64,8 +67,11 @@ export async function fetchPosts(params: {
       id: p.id,
       title: p.title.rendered,
       link: p.link,
+      excerpt: p.excerpt?.rendered,
       publishedAt: p.date,
       wordCount: p.yoast_head_json?.schema?.['@graph']?.[0]?.wordCount ?? 0,
+      meta_title: p.yoast_head_json?.title,
+      meta_description: p.yoast_head_json?.description,
       units: unitTerms.map((t: any) => t.name),
       departments: deptTerms.map((t: any) => t.name),
       storyTypes: storyTerms.map((t: any) => t.name),

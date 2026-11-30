@@ -1,56 +1,78 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
+import { useRouter } from 'next/navigation';
 import { SyncForm } from '@/app/components/syncForm';
 import { SummaryStats } from '@/app/components/summaryStats';
 import { TagBreakdownChart } from '@/app/components/tagBreakdownChart';
 import { StoryTypeMix } from '@/app/components/storyTypeMix';
 import { WordCountDistribution } from '@/app/components/wordCountDistribution';
-import { type WpPost } from '@/app/actions';
+import { usePostsStore } from '@/app/lib/usePostsStore';
+import { Header } from '@/app/components/header';
 import {
   countByUnit,
   countByDepartment,
   countByStoryType,
   wordCountBuckets,
 } from '@/app/lib/aggregations';
+import  './page.css';
 
 export default function DashboardPage() {
-  const [posts, setPosts] = useState<WpPost[]>([]);
-  const [hasSynced, setHasSynced] = useState(false);
+  const router = useRouter();
+  const posts = usePostsStore((s) => s.posts);
+  const hasSynced = usePostsStore((s) => s.hasSynced);
+  const setPosts = usePostsStore((s) => s.setPosts);
 
-  // Recompute aggregations only when the post set changes.
   const unitData = useMemo(() => countByUnit(posts), [posts]);
   const departmentData = useMemo(() => countByDepartment(posts), [posts]);
   const storyTypeData = useMemo(() => countByStoryType(posts), [posts]);
   const wordCountData = useMemo(() => wordCountBuckets(posts), [posts]);
 
   return (
-    <div className="space-y-6 p-6">
-      <h1 className="text-2xl font-semibold">Content Analysis Dashboard</h1>
+    <div className="dashboard">
+      <div className="dashboard__inner">
+        <Header />
 
-      <SyncForm
-        onResult={(result) => {
-          setPosts(result);
-          setHasSynced(true);
-        }}
-      />
+        <SyncForm onResult={setPosts} />
 
-      {!hasSynced && (
-        <p className="text-sm text-gray-500">Run a sync to load data.</p>
-      )}
+        {!hasSynced && (
+          <p className="text-sm text-gray-500 dashboard__description">Run a sync to load data.</p>
+        )}
 
-      {hasSynced && (
-        <>
-          <SummaryStats posts={posts} />
+        {hasSynced && (
+          <>
+            <SummaryStats posts={posts} showBreakdownCards={true} />
 
-          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-            <TagBreakdownChart title="Posts by Unit" data={unitData} />
-            <TagBreakdownChart title="Posts by Department" data={departmentData} />
-            <StoryTypeMix data={storyTypeData} />
-            <WordCountDistribution data={wordCountData} />
-          </div>
-        </>
-      )}
+            <div className="dashboard__main grid grid-cols-1 gap-4 lg:grid-cols-2">
+                <TagBreakdownChart
+                  title="Posts by Unit"
+                  data={unitData}
+                  onBarClick={(name) =>
+                    router.push(`/dashboard/posts?dimension=unit&value=${encodeURIComponent(name)}`)
+                  }
+                />
+                <TagBreakdownChart
+                  title="Posts by Department"
+                  data={departmentData}
+                  onBarClick={(name) =>
+                    router.push(
+                      `/dashboard/posts?dimension=department&value=${encodeURIComponent(name)}`
+                    )
+                  }
+                />
+                <StoryTypeMix
+                  data={storyTypeData}
+                  onSliceClick={(name) =>
+                    router.push(
+                      `/dashboard/posts?dimension=storyType&value=${encodeURIComponent(name)}`
+                    )
+                  }
+                />
+                <WordCountDistribution data={wordCountData} />
+            </div>
+          </>
+        )}
+      </div>
     </div>
   );
 }

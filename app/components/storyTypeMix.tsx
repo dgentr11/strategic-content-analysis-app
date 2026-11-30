@@ -2,36 +2,57 @@
 
 import { PieChart, Pie, Cell, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 import { type CountItem } from '@/app/lib/aggregations';
+import './storyTypeMix.css';
 
-const COLORS = ['#2563eb', '#16a34a', '#d97706', '#dc2626', '#7c3aed', '#0891b2', '#db2777'];
+const COLORS = [
+  'var(--utk-orange)',
+  'var(--utk-river)',
+  'var(--utk-smoky)',
+  'var(--utk-gray-500)',
+  'var(--utk-gray-700)',
+  'var(--utk-gray-300)',
+  'var(--utk-gray-900)',
+];
+type Props = {
+  data: CountItem[];
+  onSliceClick?: (name: string) => void;
+};
 
-export function StoryTypeMix({ data }: { data: CountItem[] }) {
+export function StoryTypeMix({ data, onSliceClick }: Props) {
   return (
-    <div className="rounded-lg border p-4">
-      <h2 className="mb-2 text-sm font-medium text-gray-700">Story Type Mix</h2>
-      {data.length === 0 ? (
-        <p className="text-sm text-gray-400">No data for this range.</p>
-      ) : (
-        <ResponsiveContainer width="100%" height={280}>
-          <PieChart>
-            <Pie
-              data={data}
-              dataKey="count"
-              nameKey="name"
-              cx="50%"
-              cy="50%"
-              outerRadius={90}
-              label={(entry) => `${entry.name} (${entry.count})`}
-            >
-              {data.map((_, i) => (
-                <Cell key={i} fill={COLORS[i % COLORS.length]} />
-              ))}
-            </Pie>
-            <Tooltip />
-            <Legend />
-          </PieChart>
-        </ResponsiveContainer>
-      )}
+    <div className="story-types">
+      <div className="story-types__inner">
+          <h2 className="story-types__heading">Story Type Mix</h2>
+        {data.length === 0 ? (
+          <p className="story-types__no-data">No data for this range.</p>
+        ) : (
+          <ResponsiveContainer width="100%" height={280}>
+            <PieChart>
+              <Pie
+                data={data}
+                dataKey="count"
+                nameKey="name"
+                cx="50%"
+                cy="50%"
+                outerRadius={90}
+                label={(entry) => `${entry.name} (${entry.count})`}
+                cursor={onSliceClick ? 'pointer' : 'default'}
+                onClick={(entry) => {
+                  const name = (entry?.name ?? entry?.payload?.name) as string | undefined;
+                  if (name) onSliceClick?.(name);
+                }}
+              >
+                {data.map((_, i) => (
+                  <Cell key={i} fill={COLORS[i % COLORS.length]} />
+                ))}
+              </Pie>
+              <Tooltip />
+              <Legend />
+            </PieChart>
+          </ResponsiveContainer>
+        )}
+      </div>
+      
     </div>
   );
 }
