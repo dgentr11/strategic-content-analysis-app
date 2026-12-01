@@ -25,11 +25,11 @@ export function SummaryStats({ posts, showBreakdownCards = true }: Props) {
 
   return (
     <div className="summary-stats"> 
-      <div className="summary-stats__inner flex flex-wrap">
+      <div className="summary-stats__inner flex">
         {cards.map((c) => (
           <div key={c.label} className="summary-stats__item flex__item flex__item--4">
-            <p className="text-xs text-gray-500">{c.label}</p>
-            <p className="text-2xl font-semibold">{c.value}</p>
+            <p className="summary-stats__label">{c.label}</p>
+            <p className="summary-stats__value">{c.value}</p>
           </div>
         ))}
       </div>

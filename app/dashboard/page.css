@@ -25,7 +25,7 @@
     --font-size--x-large: 24px;
     --font-size--x-small: 12px;
     --font-size--normal: 18px;
-    --font-size--xx-large: 36px;
+    --font-size--xx-large: 32px;
 
     /*font families*/
     --font-family--primary: 'Montserrat', 'Helvetica Neue', Helvetica, Arial, system-ui, -apple-system, sans-serif;
@@ -53,7 +53,7 @@
 
     /*content widths*/
     --width--content: 1200px;
-    --width--dashboard: 1500px;
+    --width--dashboard: 1600px;
 
     /*shadows*/
     --shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);
@@ -248,15 +248,33 @@ body {
   font-size: var(--font-size--normal);
   line-height: var(--line-height--body);
   color: var(--utk-smoky);
-  background-color: var(--utk-gray-100);
   width: 100%;
   overflow-x: hidden;
+  background-color: var(--utk-white);
 }
+
+body {
+    position: relative;
+}
+
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url('/report-background.jpg');
+  background-position: center;
+  opacity: 0.35;
+  z-index: 1;
+}
+
+
 
 .dashboard {
   padding-top: var(--spacing--50);
   padding-bottom: var(--spacing--50);
   width: 100%;
+  position: relative;
+  z-index: 2;
 }
 
 .dashboard__inner {
@@ -281,10 +299,13 @@ body {
     border-width: 2px;
     border-style: solid;
     color: var(--utk-river);
-    padding-top: 10px;
+    padding-top: 5px;
     padding-right: 20px;
-     padding-bottom: 10px;
+     padding-bottom: 5px;
     padding-left: 20px;
     font-size: var(--font-size--medium);
+    font-weight: var(--font-weight--medium);
+    cursor: pointer;
+    height: 40px;
 }
 

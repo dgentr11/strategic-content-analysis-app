@@ -1,0 +1,13 @@
+.footer {
+    width: 100%;
+    background: var(--utk-smoky);
+    position: relative;
+    z-index: 3;
+}
+
+.footer__inner  {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: var(--spacing--20);
+}

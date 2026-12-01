@@ -32,7 +32,7 @@ export function SyncForm({ onResult }: Props) {
 
   return (
     <div className="sync-form">
-      <div className="sync-form__inner flex flex-wrap flex--align-center">
+      <div className="sync-form__inner flex flex--no-wrap flex--align-center">
         <label className="sync-form__item sync-form__checkbox flex-item">
           <input
             type="checkbox"

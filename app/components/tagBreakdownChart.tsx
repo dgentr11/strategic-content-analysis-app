@@ -19,7 +19,7 @@ type Props = {
 };
 
 export function TagBreakdownChart({ title, data, onBarClick }: Props) {
-  const height = Math.max(200, data.length * 36);
+  const height = Math.max(350, data.length * 36);
 
   return (
     <div className="tag-chart">
@@ -29,10 +29,10 @@ export function TagBreakdownChart({ title, data, onBarClick }: Props) {
             <p className="tag-chart__no-data">No data for this range.</p>
           ) : (
             <ResponsiveContainer width="100%" height={height}>
-              <BarChart data={data} layout="vertical" margin={{ left: 24 }}>
+              <BarChart data={data} layout="vertical" margin={{ left: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" horizontal={false} />
                 <XAxis type="number" allowDecimals={false} />
-                <YAxis type="category" dataKey="name" width={140} tick={{ fontSize: 12 }} />
+                <YAxis type="category" dataKey="name" width={100} tick={{ fontSize: 12 }} />
                 <Tooltip cursor={{ fill: 'rgba(0, 0, 0, 0.2)' }} />
                 <Bar
                   dataKey="count"

@@ -2,13 +2,13 @@
 
 import { useMemo } from 'react';
 import { useRouter } from 'next/navigation';
-import { SyncForm } from '@/app/components/syncForm';
 import { SummaryStats } from '@/app/components/summaryStats';
 import { TagBreakdownChart } from '@/app/components/tagBreakdownChart';
 import { StoryTypeMix } from '@/app/components/storyTypeMix';
 import { WordCountDistribution } from '@/app/components/wordCountDistribution';
 import { usePostsStore } from '@/app/lib/usePostsStore';
 import { Header } from '@/app/components/header';
+import { Footer } from '@/app/components/footer';
 import {
   countByUnit,
   countByDepartment,
@@ -21,19 +21,17 @@ export default function DashboardPage() {
   const router = useRouter();
   const posts = usePostsStore((s) => s.posts);
   const hasSynced = usePostsStore((s) => s.hasSynced);
-  const setPosts = usePostsStore((s) => s.setPosts);
-
   const unitData = useMemo(() => countByUnit(posts), [posts]);
   const departmentData = useMemo(() => countByDepartment(posts), [posts]);
   const storyTypeData = useMemo(() => countByStoryType(posts), [posts]);
   const wordCountData = useMemo(() => wordCountBuckets(posts), [posts]);
 
   return (
+    <>
     <div className="dashboard">
       <div className="dashboard__inner">
-        <Header />
 
-        <SyncForm onResult={setPosts} />
+        <Header />
 
         {!hasSynced && (
           <p className="text-sm text-gray-500 dashboard__description">Run a sync to load data.</p>
@@ -74,5 +72,7 @@ export default function DashboardPage() {
         )}
       </div>
     </div>
+    <Footer />
+    </>
   );
 }

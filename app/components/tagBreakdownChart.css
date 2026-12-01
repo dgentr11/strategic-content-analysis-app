@@ -1,8 +1,7 @@
 .tag-chart {
     padding: var(--spacing--20);
-    border: 2px solid var(--utk-gray-300);
+    border: 2px solid var(--utk-gray-400);
     border-radius: var(--border-radius--normal);
-    box-shadow: var(--shadow--natural);
     background-color: var(--utk-white);
 }
 

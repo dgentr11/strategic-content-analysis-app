@@ -3,14 +3,25 @@
 }
 
 .summary-stats__item {
-    border: 2px solid var(--utk-gray-300);
+    border: 2px solid var(--utk-orange);
     border-radius: var(--border-radius--normal);
-    box-shadow: var(--shadow--natural);
-    padding: var(--spacing--20);
+    padding: var(--spacing--10) var(--spacing--20);
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    background-color: var(--utk-white);
-    
+    background-color: var(--utk-gray-100);
+    color: var(--utk-river);
+    font-size: var(--font-size--xx-large);
+}
+
+.summary-stats__label {
+    font-size: var(--font-size--medium);
+    color: var(--utk-smoky);
+}
+
+.summary-stats__value {
+    font-size: var(--font-size--xx-large);
+    font-weight: var(--font-weight--medium);
+    color: var(--utk-river);
 }
