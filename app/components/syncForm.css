@@ -1,11 +1,127 @@
 .sync-form {
-    margin-bottom: var(--spacing--30);
+    margin-bottom: var(--spacing--20);
     border: 2px solid var(--utk-gray-300);
     border-radius: var(--border-radius--normal);
     background-color: var(--utk-white);
-    padding: var(--spacing--20);
+    padding: var(--spacing--10) var(--spacing--20);
     box-shadow: var(--shadow--natural);
     position: sticky;
     top: 0;
     z-index: 99;
+}
+
+.sync-form__input input {
+    padding: var(--spacing--10) var(--spacing--10);
+    border: 1px solid var(--utk-gray-400);
+    color: var(--utk-smoky);
+    border-radius: 8px;
+    font-size: var(--font-size--medium);
+}
+
+.sync-form__input input:focus {
+    outline: none;
+    border-color: var(--utk-river);
+    box-shadow: 0 0 0 2px var(--utk-river);
+}
+
+.sync-form__input label {
+    font-size: var(--font-size--medium);
+    font-weight: var(--font-weight--normal);
+    color: var(--utk-smoky);
+    margin-right: var(--spacing--10);
+}
+
+.sync-form__checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+  font-size: 1rem;
+  color: var(--utk-smoky, #262626);
+  margin-right: var(--spacing--20);
+}
+
+/* Visually hide the native input but keep it focusable/accessible */
+.sync-form__checkbox-input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* The fake box */
+.sync-form__checkbox-box {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--gray-400, #9a9a9a);
+  border-radius: 4px;
+  background: var(--utk-white, #ffffff);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease, border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+/* Checkmark drawn with a pseudo-element */
+.sync-form__checkbox-box::after {
+  content: "";
+  width: 5px;
+  height: 10px;
+  border: solid var(--utk-white, #ffffff);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg) scale(0);
+  transition: transform 0.15s ease;
+}
+
+/* Checked state */
+.sync-form__checkbox-input:checked + .sync-form__checkbox-box {
+  background: var(--utk-orange, #ff8200);
+  border-color: var(--utk-orange, #ff8200);
+}
+
+.sync-form__checkbox-input:checked + .sync-form__checkbox-box::after {
+  transform: rotate(45deg) scale(1);
+}
+
+/* Hover (unchecked) */
+.sync-form__checkbox:hover .sync-form__checkbox-input:not(:checked) + .sync-form__checkbox-box {
+  border-color: var(--utk-river, #005035);
+}
+
+/* Keyboard focus ring — relies on :focus-visible on the hidden input */
+.sync-form__checkbox-input:focus-visible + .sync-form__checkbox-box {
+  outline: 2px solid var(--utk-river, #005035);
+  outline-offset: 2px;
+}
+
+/* Disabled state */
+.sync-form__checkbox-input:disabled + .sync-form__checkbox-box {
+  background: var(--gray-200, #e5e5e5);
+  border-color: var(--gray-300, #cccccc);
+  cursor: not-allowed;
+}
+
+.sync-form__checkbox-input:disabled ~ .sync-form__checkbox-label {
+  color: var(--gray-400, #9a9a9a);
+  cursor: not-allowed;
+}
+
+.sync-form__checkbox-label {
+  line-height: 1;
+  position: relative;
+  top: 1px;
+  font-size: var(--font-size--medium);
+}
+
+@media (min-width: 1024px) {
+    .sync-form__button {
+        margin-left: auto;
+    }
 }

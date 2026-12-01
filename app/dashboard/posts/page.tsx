@@ -4,7 +4,7 @@ import { Suspense, useMemo } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { usePostsStore } from '@/app/lib/usePostsStore';
 import { type WpPost } from '@/app/actions';
-import { decodeHtmlEntities } from '@/app/lib/decodeHTMLEntities';
+import { DetailTable } from '@/app/components/detailTable';
 import { SummaryStats } from '@/app/components/summaryStats';
 import { StoryTypeMix } from '@/app/components/storyTypeMix';
 import { WordCountDistribution } from '@/app/components/wordCountDistribution';
@@ -79,7 +79,9 @@ function PostDetailContent() {
   return (
     <div className="dashboard dashboard--detail">
       <div className="dashboard__inner">
+
         <Header />
+
         <button
           onClick={() => router.back()}
           className="text-sm text-indigo-600 hover:underline"
@@ -90,81 +92,27 @@ function PostDetailContent() {
         <h1 className="text-xl font-semibold">
           {DIMENSION_LABELS[dimension]}: {value}
         </h1>
+
         <p className="text-sm text-gray-500">{filtered.length} posts</p>
 
         <SummaryStats posts={filtered} showBreakdownCards={false} />
+
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2"> 
-          {dimension != 'storyType' && (
-            <StoryTypeMix
-              data={storyTypeData}
-              onSliceClick={(name) =>
-                router.push(
-                  `/dashboard/posts?dimension=storyType&value=${encodeURIComponent(name)}`
-                )
-              }
-            />
-          )}
-          <WordCountDistribution data={wordCountData} />
+            {dimension != 'storyType' && (
+              <StoryTypeMix
+                data={storyTypeData}
+                onSliceClick={(name) =>
+                  router.push(
+                    `/dashboard/posts?dimension=storyType&value=${encodeURIComponent(name)}`
+                  )
+                }
+              />
+            )}
+            <WordCountDistribution data={wordCountData} />
         </div>
-        <div className="overflow-x-auto rounded-lg border">
-          <table className="min-w-full divide-y divide-gray-200 text-sm">
-            <thead className="bg-gray-50">
-              <tr>
-                <th className="px-4 py-2 text-left font-medium text-gray-600">Title</th>
-                <th className="px-4 py-2 text-left font-medium text-gray-600">Date</th>
-                {dimension === 'storyType' && (
-                  <>
-                    <th className="px-4 py-2 text-left font-medium text-gray-600">Units</th>
-                    <th className="px-4 py-2 text-left font-medium text-gray-600">Departments</th>
-                  </>
-                )}
-                {dimension !== 'storyType' && (
-                  <th className="px-4 py-2 text-left font-medium text-gray-600">Story Types</th>
-                )}
-                <th className="px-4 py-2 text-left font-medium text-gray-600">Word Count</th>
-                <th className="px-4 py-2 text-left font-medium text-gray-600">Link</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-gray-100">
-              {filtered.map((post) => (
-                <tr key={post.id} className="hover:bg-gray-50">
-                  <td className="px-4 py-2">{decodeHtmlEntities(post.title)}</td>
-                  <td className="px-4 py-2">
-                    {post.publishedAt ? new Date(post.publishedAt).toLocaleDateString() : '—'}
-                  </td>
-                  {dimension === 'storyType' && (
-                    <>
-                      <td className="px-4 py-2">{post.units?.join(', ') || '—'}</td>
-                      <td className="px-4 py-2">{post.departments?.join(', ') || '—'}</td>
-                    </>
-                  )}
-                  {dimension !== 'storyType' && (
-                    <td className="px-4 py-2">
-                    {post.storyTypes && post.storyTypes.length > 0 ? post.storyTypes.join(', ') : '—'}
-                  </td>
-                  )}
-                  <td className="px-4 py-2">{post.wordCount ?? '—'}</td>
-                  <td className="px-4 py-2">
-                    {post.link ? (
-                      <a
-                        href={post.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-indigo-600 hover:underline"
-                      >
-                        View
-                      </a>
-                    ) : (
-                      '—'
-                    )}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+
+        <DetailTable posts={filtered} dimension={dimension} />
       </div>
     </div>
-    
   );
 }

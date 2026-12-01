@@ -32,44 +32,45 @@ export function SyncForm({ onResult }: Props) {
 
   return (
     <div className="sync-form">
-      <div className="sync-form__inner flex flex-wrap">
+      <div className="sync-form__inner flex flex-wrap flex--align-center">
         <label className="sync-form__item sync-form__checkbox flex-item">
           <input
             type="checkbox"
             checked={allTime}
             onChange={(e) => setAllTime(e.target.checked)}
+            className="sync-form__checkbox-input"
           />
-          All time
+          <span className="sync-form__checkbox-box"></span>
+          <span className="sync-form__checkbox-label">All time</span>
         </label>
+          <div className="sync-form__item sync-form__input flex-item">
+            <label className="text-xs text-gray-500">From</label>
+            <input
+              type="date"
+              value={after}
+              disabled={allTime}
+              onChange={(e) => setAfter(e.target.value)}
+              className=""
+            />
+          </div>
 
-        <div className="sync-form__item sync-form__input flex-item">
-          <label className="text-xs text-gray-500">From</label>
-          <input
-            type="date"
-            value={after}
-            disabled={allTime}
-            onChange={(e) => setAfter(e.target.value)}
-            className="rounded border px-2 py-1 text-sm disabled:bg-gray-100"
-          />
-        </div>
-
-        <div className="sync-form__item sync-form__input flex-item">
-          <label className="text-xs text-gray-500">To</label>
-          <input
-            type="date"
-            value={before}
-            disabled={allTime}
-            onChange={(e) => setBefore(e.target.value)}
-            className="rounded border px-2 py-1 text-sm disabled:bg-gray-100"
-          />
-        </div>
+          <div className="sync-form__item sync-form__input flex-item">
+            <label className="text-xs text-gray-500">To</label>
+            <input
+              type="date"
+              value={before}
+              disabled={allTime}
+              onChange={(e) => setBefore(e.target.value)}
+              className=""
+            />
+          </div>
 
         <button
           onClick={handleSync}
           disabled={loading || (!allTime && !after && !before)}
           className="sync-form__button button button--primary"
         >
-          {loading ? 'Syncing...' : 'Sync Now'}
+          {loading ? 'Analyizing...' : 'Analyze'}
         </button>
 
         {error && <p className="text-sm text-red-600">{error}</p>}
