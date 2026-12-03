@@ -144,6 +144,14 @@
   font-size: var(--font-size--medium);
 }
 
+.sync-form__clear-button {
+  position: absolute;
+  right: 0;
+  bottom: -45px;
+  color: var(--utk-river);
+  background: none;
+  font-size: var(--font-size--small);
+}
 
 @media (max-width: 768px) {
     .sync-form__inner {
@@ -162,21 +170,16 @@
     .sync-form__inner {
         width: 100%;
     }
-}
 
-.sync-form__clear-button {
-  position: absolute;
-  right: 0;
-  bottom: -45px;
-  color: var(--utk-river);
-  background: none;
-  font-size: var(--font-size--small);
-}
-
-@media (max-width: 768px) {
-  .sync-form__clear-button {
+    .sync-form__clear-button {
     bottom: -35px;
     right: 50%;
     transform: translateX(50%);
+  }
+}
+
+@media (min-width: 1500px) {
+  .sync-form {
+     top: -46px;
   }
 }
