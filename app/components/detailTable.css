@@ -3,6 +3,7 @@
     border-collapse: collapse;
     border-spacing: 0;
     min-width: 1000px;
+    border: 2px solid var(--utk-gray-400);
 }
 
 .detail-table__container {
@@ -13,11 +14,11 @@
     background-color: var(--utk-white);
     border-radius: var(--border-radius--normal);
     margin-top: var(--spacing--20);
-    box-shadow: var(--shadow--natural);
+    border: 2px solid var(--utk-gray-400);
 }
 
 .detail-table__cell {
-    padding: 5px;
+    padding: 5px var(--spacing--10);
     border: 1px solid var(--utk-gray-300);
     text-align: left;
     vertical-align: middle;

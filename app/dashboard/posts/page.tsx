@@ -84,16 +84,14 @@ function PostDetailContent() {
 
         <button
           onClick={() => router.back()}
-          className="text-sm text-indigo-600 hover:underline"
+          className="dashboard__back-button button button--secondary"
         >
           &larr; Back to dashboard
         </button>
 
-        <h1 className="text-xl font-semibold">
+        <h1 className="dashboard__detail-title">
           {DIMENSION_LABELS[dimension]}: {value}
         </h1>
-
-        <p className="text-sm text-gray-500">{filtered.length} posts</p>
 
         <SummaryStats posts={filtered} showBreakdownCards={false} />
 

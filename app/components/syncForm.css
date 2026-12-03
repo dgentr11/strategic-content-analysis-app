@@ -21,6 +21,7 @@
     border-radius: 8px;
     font-size: var(--font-size--medium);
     height: 40px;
+    max-width: 150px;
 }
 
 .sync-form__input input:disabled {
@@ -50,7 +51,6 @@
   user-select: none;
   font-size: 1rem;
   color: var(--utk-smoky, #262626);
-
   padding-right: var(--spacing--20);
   position: relative;
 }
@@ -103,6 +103,7 @@
   transition: transform 0.15s ease;
 }
 
+
 /* Checked state */
 .sync-form__checkbox-input:checked + .sync-form__checkbox-box {
   background: var(--utk-orange, #ff8200);
@@ -141,4 +142,24 @@
   position: relative;
   top: 1px;
   font-size: var(--font-size--medium);
+}
+
+
+@media (max-width: 768px) {
+    .sync-form__inner {
+        flex-direction: column;
+        align-items: flex-start !important;
+        justify-content: flex-start !important;
+        width: 100%;
+    }
+
+    .sync-form__checkbox::after,
+    .sync-form::after {
+        display: none;
+    }
+
+    .sync-form__button,
+    .sync-form__inner {
+        width: 100%;
+    }
 }

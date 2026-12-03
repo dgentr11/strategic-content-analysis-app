@@ -3,6 +3,9 @@
     background: var(--utk-smoky);
     position: relative;
     z-index: 3;
+    height: 100px;
+    display: flex;
+    justify-content: center;
 }
 
 .footer__inner  {

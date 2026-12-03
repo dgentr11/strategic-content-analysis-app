@@ -244,7 +244,7 @@ li {
 
 html,
 body {
-  font-family: var(--font-family--primary);
+  font-family: var(--font-montserrat), sans-serif;
   font-size: var(--font-size--normal);
   line-height: var(--line-height--body);
   color: var(--utk-smoky);
@@ -275,6 +275,7 @@ body::before {
   width: 100%;
   position: relative;
   z-index: 2;
+  min-height: calc(100vh - 120px);
 }
 
 .dashboard__inner {
@@ -282,6 +283,14 @@ body::before {
     margin: 0 auto;
     padding: var(--spacing--30);
     width: 100%;
+}
+
+.dashboard__detail-title {
+    font-size: var(--font-size--x-large);
+    font-weight: var(--font-weight--medium);
+    color: var(--utk-smoky);
+    margin-bottom: var(--spacing--20);
+    margin-top: var(--spacing--10);
 }
 
 
@@ -307,5 +316,30 @@ body::before {
     font-weight: var(--font-weight--medium);
     cursor: pointer;
     height: 40px;
+    transition: all 0.3s ease;
+}
+
+.button--primary {
+    background-color: var(--utk-white);
+    color: var(--utk-river);
+    border-color: var(--utk-orange);
+}
+
+.button--primary:hover {
+    background-color: var(--utk-orange);
+    color: var(--utk-white);
+    border-color: var(--utk-orange);
+}
+
+.button--secondary {
+    background-color: var(--utk-white);
+    color: var(--utk-river);
+    border-color: var(--utk-river);
+}
+
+.button--secondary:hover {
+    background-color: var(--utk-river);
+    color: var(--utk-white);
+    border-color: var(--utk-river);
 }
 

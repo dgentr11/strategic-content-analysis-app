@@ -43,28 +43,29 @@ export function SyncForm({ onResult }: Props) {
           <span className="sync-form__checkbox-box"></span>
           <span className="sync-form__checkbox-label">All time</span>
         </label>
-          <div className="sync-form__item sync-form__input flex-item">
-            <label className="text-xs text-gray-500">From</label>
-            <input
-              type="date"
-              value={after}
-              disabled={allTime}
-              onChange={(e) => setAfter(e.target.value)}
-              className=""
-            />
-          </div>
+      <div className="sync-form__item sync-form__inputs flex flex--no-wrap flex--align-center flex-item">
+            <div className="sync-form__item sync-form__input flex-item">
+              <label className="text-xs text-gray-500">From</label>
+              <input
+                type="date"
+                value={after}
+                disabled={allTime}
+                onChange={(e) => setAfter(e.target.value)}
+                className=""
+              />
+            </div>
 
-          <div className="sync-form__item sync-form__input flex-item">
-            <label className="text-xs text-gray-500">To</label>
-            <input
-              type="date"
-              value={before}
-              disabled={allTime}
-              onChange={(e) => setBefore(e.target.value)}
-              className=""
-            />
-          </div>
-
+            <div className="sync-form__item sync-form__input flex-item">
+              <label className="text-xs text-gray-500">To</label>
+              <input
+                type="date"
+                value={before}
+                disabled={allTime}
+                onChange={(e) => setBefore(e.target.value)}
+                className=""
+              />
+            </div>
+        </div>
         <button
           onClick={handleSync}
           disabled={loading || (!allTime && !after && !before)}
