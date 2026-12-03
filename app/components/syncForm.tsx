@@ -3,6 +3,8 @@
 import { useState } from 'react';
 import { fetchPosts, type WpPost } from '@/app/actions';
 import './syncForm.css';
+import { usePostsStore } from '@/app/lib/usePostsStore';
+import ClearSyncButton from './clearSyncButton';
 
 type Props = {
   onResult: (posts: WpPost[]) => void;
@@ -14,6 +16,8 @@ export function SyncForm({ onResult }: Props) {
   const [allTime, setAllTime] = useState(true);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const resetSync = usePostsStore((s) => s.resetSync);
+
 
   async function handleSync() {
     setLoading(true);
@@ -76,6 +80,8 @@ export function SyncForm({ onResult }: Props) {
 
         {error && <p className="text-sm text-red-600">{error}</p>}
       </div>
+            <ClearSyncButton className="sync-form__clear-button" resetStore={resetSync} />
+
     </div>
   );
 }

@@ -10,6 +10,7 @@ import { StoryTypeMix } from '@/app/components/storyTypeMix';
 import { WordCountDistribution } from '@/app/components/wordCountDistribution';
 import { countByStoryType, wordCountBuckets } from '@/app/lib/aggregations';
 import { Header } from '@/app/components/header';
+import { Footer } from '@/app/components/footer';
 import '../page.css';
 
 
@@ -77,6 +78,7 @@ function PostDetailContent() {
   }
 
   return (
+    <>
     <div className="dashboard dashboard--detail">
       <div className="dashboard__inner">
 
@@ -112,5 +114,7 @@ function PostDetailContent() {
         <DetailTable posts={filtered} dimension={dimension} />
       </div>
     </div>
+    <Footer />
+    </>
   );
 }

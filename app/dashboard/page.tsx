@@ -16,6 +16,7 @@ import {
   wordCountBuckets,
 } from '@/app/lib/aggregations';
 import  './page.css';
+import SyncEmptyState from '../components/syncEmptyState';
 
 export default function DashboardPage() {
   const router = useRouter();
@@ -34,7 +35,7 @@ export default function DashboardPage() {
         <Header />
 
         {!hasSynced && (
-          <p className="text-sm text-gray-500 dashboard__description">Run a sync to load data.</p>
+          <SyncEmptyState />
         )}
 
         {hasSynced && (

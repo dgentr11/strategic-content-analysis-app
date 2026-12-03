@@ -267,15 +267,13 @@ body::before {
   z-index: 1;
 }
 
-
-
 .dashboard {
   padding-top: var(--spacing--50);
   padding-bottom: var(--spacing--50);
   width: 100%;
   position: relative;
   z-index: 2;
-  min-height: calc(100vh - 120px);
+  min-height: calc(100vh - 210px);
 }
 
 .dashboard__inner {

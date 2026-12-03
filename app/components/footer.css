@@ -3,7 +3,7 @@
     background: var(--utk-smoky);
     position: relative;
     z-index: 3;
-    height: 100px;
+    height: 190px;
     display: flex;
     justify-content: center;
 }
