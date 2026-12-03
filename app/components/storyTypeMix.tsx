@@ -35,7 +35,7 @@ export function StoryTypeMix({ data, onSliceClick }: Props) {
                 cx="50%"
                 cy="50%"
                 outerRadius={90}
-                label={(entry) => `${entry.name} (${entry.count})`}
+                label={(entry) => `${entry.name}`}
                 cursor={onSliceClick ? 'pointer' : 'default'}
                 onClick={(entry) => {
                   const name = (entry?.name ?? entry?.payload?.name) as string | undefined;
