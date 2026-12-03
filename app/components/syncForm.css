@@ -13,7 +13,6 @@
     background-color: var(--utk-orange);
 }
 
-
 .sync-form__input input {
     padding: var(--spacing--10) var(--spacing--10);
     border: 1px solid var(--utk-gray-400);
